@@ -2572,7 +2572,19 @@
    * ===================================================================== */
 
   /* ---------- Меню роли в шапке: таблетка → панель ---------- */
+  // Темы оформления: стандарт (без атрибутов) и тёмные Аврора / Мох / Свечение. Выбор хранится в браузере оператора.
+  const THEMES = ['standard', 'aurora', 'moss', 'glow'];
+  function applyTheme(name, save) {
+    if (!THEMES.includes(name)) name = 'standard';
+    const root = document.documentElement;
+    if (name === 'standard') { root.removeAttribute('data-theme'); root.removeAttribute('data-dark'); }
+    else { root.setAttribute('data-theme', name); root.setAttribute('data-dark', ''); }
+    $$('.theme-opt').forEach((b) => b.setAttribute('aria-checked', b.dataset.themeOpt === name ? 'true' : 'false'));
+    if (save) { try { localStorage.setItem('sufler.theme', name); } catch (e) { /* приватный режим — просто не запомним */ } }
+  }
+
   function bindWhoMenu() {
+    applyTheme(document.documentElement.getAttribute('data-theme') || 'standard', false);
     const menu = $('#who-menu');
     const pill = $('#role-pill');
     let openedAt = 0;
@@ -2593,8 +2605,16 @@
       menu.addEventListener('mouseleave', () => { leaveT = setTimeout(() => setOpen(false), 250); });
     }
     $('#who-panel').addEventListener('click', (ev) => {
+      const opt = ev.target.closest('.theme-opt');
+      if (opt) { applyTheme(opt.dataset.themeOpt, true); return; }
       const item = ev.target.closest('.who-item');
       if (!item) return;
+      if (item.id === 'btn-themes') {
+        const list = $('#theme-list');
+        list.hidden = !list.hidden;
+        item.setAttribute('aria-expanded', list.hidden ? 'false' : 'true');
+        return;
+      }
       if (item.dataset.go) switchTab(item.dataset.go);
       setOpen(false);
     });

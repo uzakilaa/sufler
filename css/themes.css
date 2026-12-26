@@ -1,0 +1,118 @@
+/* ================= Темы: Аврора, Мох, Свечение =================
+   Стандартная тема — это style.css без атрибута data-theme.
+   Тёмные темы ставят на <html> атрибуты data-theme и data-dark.
+   Автоматические тёмные версии мелких правил — в themes-dark.css. */
+
+html[data-theme="aurora"] {
+  --bg-rgb: 4 8 10; --text-rgb: 232 241 242; --acc-rgb: 95 210 200;
+  --accent: #5FD2C8; --accent-hi: #8FE6DD; --panel: #0B1417;
+}
+html[data-theme="moss"] {
+  --bg-rgb: 10 10 8; --text-rgb: 238 237 230; --acc-rgb: 216 211 154;
+  --accent: #D8D39A; --accent-hi: #E9E5B8; --panel: #15150F;
+}
+html[data-theme="glow"] {
+  --bg-rgb: 3 6 14; --text-rgb: 230 238 255; --acc-rgb: 156 192 255;
+  --accent: #9CC0FF; --accent-hi: #C3D8FF; --panel: #0A1224;
+}
+
+html[data-dark] {
+  color-scheme: dark;
+  --cream: rgb(var(--bg-rgb));
+  --cream-2: var(--panel);
+  --paper: rgb(var(--text-rgb) / .055);
+  --paper-solid: var(--panel);
+  --ink: rgb(var(--text-rgb));
+  --muted: rgb(var(--text-rgb) / .62);
+  --line: rgb(var(--text-rgb) / .14);
+  --green: var(--accent);
+  --green-deep: var(--accent-hi);
+  --green-soft: rgb(var(--acc-rgb) / .14);
+  --sage: rgb(var(--acc-rgb) / .45);
+  --sage-soft: rgb(var(--text-rgb) / .08);
+  --terracotta: #E39A86;
+  --terracotta-deep: #F2BFB2;
+  --terracotta-soft: rgba(227, 154, 134, .16);
+  --danger: #F08A7A;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 14px 34px -16px rgba(0, 0, 0, .7);
+  --shadow-lg: 0 30px 80px -20px rgba(0, 0, 0, .85);
+  --font-display: 'Manrope', system-ui, sans-serif;
+}
+html[data-dark] body { background: rgb(var(--bg-rgb)); }
+
+/* Стекло: панели и карточки размывают фон под собой */
+html[data-dark] .tabs, html[data-dark] .pane, html[data-dark] .tpl, html[data-dark] .tone,
+html[data-dark] .card, html[data-dark] .app-card, html[data-dark] .guide-sec, html[data-dark] .memo, html[data-dark] .search {
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+html[data-dark] .pane-out { border-color: rgb(var(--acc-rgb) / .35); box-shadow: 0 0 60px -24px rgb(var(--acc-rgb) / .55); }
+html[data-dark] .brand-name, html[data-dark] .gate-title { font-weight: 800; letter-spacing: .01em; }
+
+/* Шапка */
+html[data-dark] .topbar {
+  background: rgb(var(--text-rgb) / .06); color: rgb(var(--text-rgb));
+  border: 1px solid rgb(var(--text-rgb) / .14); box-shadow: 0 20px 50px -30px rgba(0, 0, 0, .9);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+}
+html[data-dark] .brand-logo { background: rgb(var(--text-rgb)); }
+html[data-dark] button.role-pill, html[data-dark] .who-head, html[data-dark] .who-item, html[data-dark] .top-btn { color: rgb(var(--text-rgb)); }
+html[data-dark] .role-pill, html[data-dark] .top-btn { background: rgb(var(--text-rgb) / .08); }
+html[data-dark] button.role-pill:hover, html[data-dark] .who-menu.open .role-pill { background: rgb(var(--text-rgb) / .16); }
+html[data-dark] .top-btn:hover { background: rgb(var(--text-rgb)); color: rgb(var(--bg-rgb)); }
+html[data-dark] .role-dot { background: var(--accent); box-shadow: 0 0 0 4px rgb(var(--acc-rgb) / .2); }
+html[data-dark] .who-panel { background: rgb(var(--bg-rgb) / .9); border-color: rgb(var(--text-rgb) / .16); box-shadow: 0 24px 50px -18px rgba(0, 0, 0, .9); }
+html[data-dark] .who-item:hover, html[data-dark] .who-item:focus-visible { background: rgb(var(--text-rgb) / .1); }
+html[data-dark] .who-item.active { background: rgb(var(--text-rgb) / .14); }
+html[data-dark] .who-sep { background: rgb(var(--text-rgb) / .14); }
+
+/* Кнопки: главная — светлая с тёмным текстом, как на макете */
+html[data-dark] .btn-copy { background: rgb(var(--text-rgb)); color: rgb(var(--bg-rgb)); box-shadow: 0 8px 24px -10px rgb(var(--acc-rgb) / .7); }
+html[data-dark] .btn-copy:hover { background: var(--accent-hi); }
+html[data-dark] .btn-green { color: rgb(var(--bg-rgb)); }
+html[data-dark] .gate { background: rgb(var(--bg-rgb) / .82); }
+html[data-dark] .gate-card { background: rgb(var(--bg-rgb) / .7); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+html[data-dark] .modal, html[data-dark] .drawer { color: rgb(var(--text-rgb)); }
+html[data-dark] input::placeholder, html[data-dark] textarea::placeholder { color: rgb(var(--text-rgb) / .4); }
+html[data-dark] mark { background: rgb(var(--acc-rgb) / .35); }
+html[data-dark] ::selection { background: rgb(var(--acc-rgb) / .4); }
+html[data-dark] { scrollbar-color: rgb(var(--acc-rgb) / .45) transparent; }
+
+/* Фон: прячем стандартные пятна, показываем рисунок темы */
+html[data-dark] .bg-move, html[data-dark] .grain, html[data-dark] .floaters { display: none; }
+.bg-art { position: absolute; inset: 0; display: none; }
+.bg-art svg { width: 100%; height: 100%; display: block; }
+html[data-theme="aurora"] .art-aurora, html[data-theme="moss"] .art-moss, html[data-theme="glow"] .art-glow { display: block; }
+html[data-theme="glow"] body { background: radial-gradient(90% 70% at 70% 30%, #0B1630, #02050C 70%) fixed; }
+.art-moss .moss-word {
+  position: absolute; left: -1vw; top: 22vh; font: 300 22vw/1 var(--font); letter-spacing: -.02em;
+  color: rgb(var(--text-rgb) / .04); white-space: nowrap;
+}
+@keyframes artSway { 50% { transform: translate(-3vw, 2vh) scale(1.06); } }
+@keyframes artGlow { 50% { opacity: .5; } }
+@keyframes artFlow { to { stroke-dashoffset: -60; } }
+@keyframes artFloat { 50% { transform: translate(14px, -18px) rotate(4deg); } }
+.art-sway { animation: artSway 22s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+.art-pulse { animation: artGlow 8s ease-in-out infinite; }
+.art-flow { animation: artFlow 4s linear infinite; }
+.art-float { animation: artFloat 12s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.art-float.slow { animation-duration: 16s; animation-direction: reverse; }
+@media (prefers-reduced-motion: reduce) { .bg-art * { animation: none !important; } }
+
+/* Выбор темы в меню */
+.who-item .theme-chev { width: 16px; height: 16px; margin-left: auto; opacity: .7; transition: transform .25s var(--ease); }
+.who-item[aria-expanded="true"] .theme-chev { transform: rotate(180deg); }
+.theme-list { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px 6px 8px; }
+.theme-opt {
+  display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 12px; border: 1px solid transparent;
+  background: rgba(246, 239, 227, .08); color: inherit; font: 600 13px var(--font); text-align: left; cursor: pointer;
+  color: var(--cream); transition: background .15s, border-color .15s;
+}
+html[data-dark] .theme-opt { color: rgb(var(--text-rgb)); background: rgb(var(--text-rgb) / .06); }
+.theme-opt:hover { background: rgba(246, 239, 227, .18); }
+html[data-dark] .theme-opt:hover { background: rgb(var(--text-rgb) / .14); }
+.theme-opt[aria-checked="true"] { border-color: currentColor; }
+.theme-sw { width: 16px; height: 16px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35); }
+.sw-standard { background: linear-gradient(135deg, #f6efe3 50%, #436850 50%); }
+.sw-aurora { background: radial-gradient(circle at 35% 35%, #5FD2C8, #04080A 75%); }
+.sw-moss { background: radial-gradient(circle at 35% 35%, #D8D39A, #0A0A08 75%); }
+.sw-glow { background: radial-gradient(circle at 35% 35%, #C3D8FF, #03060E 75%); }

@@ -1,0 +1,102 @@
+/* Сгенерировано из style.css скриптом: тёмные версии правил с зашитыми цветами. Не править руками. */
+html[data-dark] .ghost:hover { background: rgb(var(--text-rgb) / 0.072); }
+html[data-dark] .danger:hover { color: rgb(var(--text-rgb) / 1); }
+html[data-dark] .gate { background: rgb(var(--text-rgb) / 0.1); }
+html[data-dark] .gate-card { border: 1px solid var(--line); }
+html[data-dark] .code-input:focus { box-shadow: 0 0 0 5px rgb(var(--acc-rgb) / 0.3); }
+html[data-dark] .tabs { border: 1px solid var(--line); }
+html[data-dark] .pane { border: 1px solid var(--line); }
+html[data-dark] .field { background: rgb(var(--text-rgb) / 0.066); }
+html[data-dark] .field:focus { box-shadow: 0 0 0 4px rgb(var(--acc-rgb) / 0.28); background: rgb(var(--text-rgb) / 0.096); }
+html[data-dark] .pane-out .field { background: rgb(var(--text-rgb) / 0.084); }
+html[data-dark] .search:focus-within { box-shadow: 0 0 0 4px rgb(var(--acc-rgb) / 0.3), var(--shadow); }
+html[data-dark] .tpl { border: 1px solid var(--line); }
+html[data-dark] .tpl:hover { box-shadow: 0 16px 34px -18px rgba(0, 0, 0, 0.72); }
+html[data-dark] .tpl-text { color: rgb(var(--text-rgb) / .8); }
+html[data-dark] .tpl-more { border: 1px solid rgb(var(--acc-rgb) / 0.22); box-shadow: 0 4px 12px -8px rgb(var(--acc-rgb) / 0.6); }
+html[data-dark] mark { box-shadow: 0 0 0 1px rgb(var(--acc-rgb) / 0.15); }
+html[data-dark] .scrim { background: rgba(0, 0, 0, 0.448); }
+html[data-dark] .modal input, html[data-dark] .modal textarea, html[data-dark] .dict-filter { background: rgb(var(--text-rgb) / 0.1); }
+html[data-dark] .modal input:focus, html[data-dark] .modal textarea:focus, html[data-dark] .dict-filter:focus { box-shadow: 0 0 0 4px rgb(var(--acc-rgb) / 0.3); }
+html[data-dark] .dict-list li:nth-child(odd) { background: rgb(var(--text-rgb) / 0.066); }
+html[data-dark] .dict-list .row-actions .del:hover { color: rgb(var(--text-rgb) / 1); }
+html[data-dark] .card { border: 1px solid var(--line); }
+html[data-dark] .sessions tr.me td { background: rgb(var(--acc-rgb) / 0.22); }
+html[data-dark] .copy-bubble { color: rgb(var(--text-rgb) / 1); }
+html[data-dark] .chip { border: 1px solid rgb(var(--acc-rgb) / 0.18); }
+html[data-dark] .chip.active span { background: rgb(var(--text-rgb) / 0.04); }
+html[data-dark] .tone { border: 1px solid var(--line); }
+html[data-dark] .tone:hover { box-shadow: 0 16px 34px -18px rgba(0, 0, 0, 0.72); }
+html[data-dark] .tone-text { color: rgb(var(--text-rgb) / .8); }
+html[data-dark] .sug { background: linear-gradient(135deg, rgb(var(--acc-rgb) / 0.14), rgb(var(--text-rgb) / 0.1)); border: 1px solid rgb(var(--acc-rgb) / 0.25); }
+html[data-dark] .sug-text { color: rgb(var(--text-rgb) / .8); }
+html[data-dark] .flow { background: linear-gradient(rgb(var(--acc-rgb) / 0.06) 1px, transparent 1px) 0 0 / 36px 36px,
+    linear-gradient(90deg, rgb(var(--acc-rgb) / 0.06) 1px, transparent 1px) 0 0 / 36px 36px,
+    var(--paper); border: 1px solid var(--line); }
+html[data-dark] .flow-name input { background: rgb(var(--text-rgb) / 0.084); }
+html[data-dark] .flow-name input:focus { box-shadow: 0 0 0 3px rgb(var(--acc-rgb) / 0.3); }
+html[data-dark] .flow-map::before { background: repeating-linear-gradient(90deg, rgb(var(--acc-rgb) / 0.14) 0 10px, transparent 10px 16px); }
+html[data-dark] .flow-node.branch::before { border-left: 2px dashed rgb(var(--acc-rgb) / 0.4); }
+html[data-dark] .flow-ico { border: 1px solid rgb(var(--acc-rgb) / 0.22); box-shadow: 0 10px 24px -14px rgb(var(--acc-rgb) / 0.7); }
+@media (max-width: 760px) {
+  html[data-dark] .flow-node, html[data-dark] .flow-node.branch { background: rgb(var(--text-rgb) / 0.06); }
+}
+html[data-dark] ::-webkit-scrollbar-thumb { background: rgb(var(--acc-rgb) / 0.35); }
+html[data-dark] ::-webkit-scrollbar-thumb:hover { background-color: rgb(var(--acc-rgb) / 0.14); }
+html[data-dark] .pets-toggle { background: rgb(var(--text-rgb) / 0.066); }
+html[data-dark] .ann-pill-n { color: rgb(var(--text-rgb) / 1); }
+html[data-dark] .ann { background: linear-gradient(90deg, rgba(240, 140, 120, 0.16), rgba(233, 190, 90, 0.16)); }
+html[data-dark] .ann-text { color: rgb(var(--text-rgb) / .8); }
+html[data-dark] .ann-hide:hover { background: rgb(var(--text-rgb) / 0.084); }
+html[data-dark] .ann-quick button { background: rgb(var(--text-rgb) / 0.072); }
+html[data-dark] .sug-card { border: 1px solid var(--line); }
+html[data-dark] .journal-filter { background: rgb(var(--text-rgb) / 0.084); }
+html[data-dark] .journal { background: rgb(var(--text-rgb) / 0.054); }
+html[data-dark] .j-det { color: rgb(var(--text-rgb) / .8); }
+html[data-dark] .oops-btn { color: rgb(var(--text-rgb) / 1); box-shadow: 0 8px 18px -10px #c8412f, inset 0 0 0 1px rgb(var(--text-rgb) / 0.12); }
+html[data-dark] .flow-node.hot .flow-ico { background: rgba(233, 190, 90, 0.16); }
+html[data-dark] .flow-node.hot:hover .flow-ico, html[data-dark] .flow-node.hot:focus-visible .flow-ico { color: rgb(var(--text-rgb) / 1); }
+html[data-dark] .flow-hot { background: rgba(240, 140, 120, 0.16); color: #F0CF8A; }
+html[data-dark] .shot-badge { background: rgba(240, 140, 120, 0.16); color: #F4AFA0; }
+html[data-dark] .warn-badge { color: #F0CF8A; }
+html[data-dark] .notice-wrap .scrim { background: rgba(0, 0, 0, 0.85); }
+html[data-dark] .nm-badge { background: rgba(240, 140, 120, 0.16); }
+html[data-dark] .notice-modal h2 { color: #F4AFA0; }
+html[data-dark] .nm-text { background: rgba(233, 190, 90, 0.16); }
+html[data-dark] .nm-shot { background: rgb(var(--text-rgb) / 0.1); }
+html[data-dark] .shot-view .scrim { background: rgba(0, 0, 0, 0.85); }
+html[data-dark] .shot-figure .ghost { background: rgb(var(--text-rgb) / 0.1); }
+html[data-dark] .d-notice { background: rgba(233, 190, 90, 0.16); color: #F0CF8A; }
+html[data-dark] .d-shot h4 { color: #F4AFA0; }
+html[data-dark] .img-drop { border: 1.5px dashed rgb(var(--acc-rgb) / 0.35); background: rgb(var(--text-rgb) / 0.072); }
+html[data-dark] .app-card { border: 1px solid var(--line); }
+html[data-dark] .app-card:hover { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.096), 0 18px 36px -16px rgba(0, 0, 0, 0.56); }
+html[data-dark] .app-note { color: rgb(var(--text-rgb) / .8); }
+@media (max-width: 760px) {
+  html[data-dark] .flow-node.hot { background: rgba(233, 190, 90, 0.16); }
+}
+html[data-dark] .bye-btn { box-shadow: inset 0 0 0 1px rgb(var(--acc-rgb) / 0.25); }
+html[data-dark] .memo { border: 1px solid rgb(var(--acc-rgb) / 0.16); }
+html[data-dark] .memo summary:hover { background: rgb(var(--text-rgb) / 0.072); }
+html[data-dark] .memo-body { color: rgb(var(--text-rgb) / .8); }
+html[data-dark] .code-name:focus { box-shadow: 0 0 0 5px rgb(var(--acc-rgb) / 0.3); }
+html[data-dark] .fav-chip { background: rgba(233, 190, 90, 0.16); }
+html[data-dark] .fav-chip.active { color: rgb(var(--text-rgb) / 1); }
+html[data-dark] .fav-chip.active span { background: rgb(var(--text-rgb) / 0.04); color: rgb(var(--text-rgb) / 1); }
+html[data-dark] .tpl-star:hover { background: rgba(233, 190, 90, 0.16); }
+html[data-dark] .d-fav.on { background: rgba(233, 190, 90, 0.16); }
+html[data-dark] .fav-pop-form input, html[data-dark] .fav-new input { background: rgb(var(--text-rgb) / 0.1); }
+html[data-dark] .fav-groups li input:focus { background: rgb(var(--text-rgb) / 0.1); }
+html[data-dark] .fav-n { background: rgb(var(--text-rgb) / 0.1); }
+html[data-dark] .kz-badge.draft { background: rgba(233, 190, 90, 0.16); color: #F0CF8A; }
+html[data-dark] .kz-draft-note { color: #F0CF8A; background: rgba(233, 190, 90, 0.16); }
+html[data-dark] .result-edit { box-shadow: 0 0 0 4px rgb(var(--acc-rgb) / 0.3); background: rgb(var(--text-rgb) / 0.1); }
+html[data-dark] .h48-btn { background: rgba(233, 190, 90, 0.16); color: #F0CF8A; }
+html[data-dark] .h48-btn:hover { color: rgb(var(--text-rgb) / 1); }
+html[data-dark] .ofav-code { background: rgb(var(--text-rgb) / 0.066); }
+html[data-dark] .ofav-group h4 span { background: rgba(233, 190, 90, 0.16); }
+html[data-dark] .ofav-group li button { background: rgb(var(--text-rgb) / 0.1); }
+html[data-dark] .guide-find { background: rgb(var(--text-rgb) / 0.1); }
+html[data-dark] .guide-sec { border: 1px solid var(--line); }
+html[data-dark] .guide-warn { background: rgba(233, 190, 90, 0.16); color: #F0CF8A; }
+html[data-dark] .guide-tpl { background: rgb(var(--text-rgb) / 0.1); }

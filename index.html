@@ -10,7 +10,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=35">
+  <link rel="stylesheet" href="css/style.css?v=36">
+  <link rel="stylesheet" href="css/themes-dark.css?v=36">
+  <link rel="stylesheet" href="css/themes.css?v=36">
+  <script>/* тема до отрисовки, чтобы не мигало */try{var t=localStorage.getItem('sufler.theme');if(t==='aurora'||t==='moss'||t==='glow'){document.documentElement.setAttribute('data-theme',t);document.documentElement.setAttribute('data-dark','');}}catch(e){}</script>
 </head>
 <body>
   <!-- Фон рисуется кодом: пятна плывут, поверх лёгкое зерно -->
@@ -21,6 +24,68 @@
     </div>
     <div class="floaters" id="floaters"></div>
     <span class="grain"></span>
+    <div class="bg-art art-aurora">
+      <svg viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <radialGradient id="au1"><stop offset="0" stop-color="#3FB7B0" stop-opacity=".8"/><stop offset="1" stop-color="#3FB7B0" stop-opacity="0"/></radialGradient>
+          <radialGradient id="au2"><stop offset="0" stop-color="#1D5E6E" stop-opacity=".9"/><stop offset="1" stop-color="#1D5E6E" stop-opacity="0"/></radialGradient>
+          <linearGradient id="auw" x1="0" x2="1"><stop offset="0" stop-color="#9FE6DD" stop-opacity="0"/><stop offset=".5" stop-color="#E8FFFB"/><stop offset="1" stop-color="#9FE6DD" stop-opacity="0"/></linearGradient>
+          <filter id="aub" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="40"/></filter>
+          <filter id="aul" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <g class="art-sway">
+          <ellipse cx="900" cy="120" rx="520" ry="220" fill="url(#au2)" filter="url(#aub)"/>
+          <ellipse class="art-pulse" cx="760" cy="660" rx="560" ry="180" fill="url(#au1)" filter="url(#aub)"/>
+          <ellipse cx="120" cy="520" rx="320" ry="240" fill="url(#au2)" filter="url(#aub)"/>
+        </g>
+        <path class="art-pulse" d="M-40 620 C 200 620, 300 490, 480 540 S 760 700, 900 580 S 1100 490, 1260 540" fill="none" stroke="url(#auw)" stroke-width="2.5" filter="url(#aul)"/>
+      </svg>
+    </div>
+    <div class="bg-art art-moss">
+      <div class="moss-word">Суфлёр</div>
+      <svg viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <radialGradient id="mo1"><stop offset="0" stop-color="#5A5A2A" stop-opacity=".75"/><stop offset="1" stop-color="#5A5A2A" stop-opacity="0"/></radialGradient>
+          <radialGradient id="mo2"><stop offset="0" stop-color="#3E4A22" stop-opacity=".8"/><stop offset="1" stop-color="#3E4A22" stop-opacity="0"/></radialGradient>
+          <linearGradient id="mof" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#DAD7A8" stop-opacity="0"/><stop offset="1" stop-color="#DAD7A8" stop-opacity=".7"/></linearGradient>
+          <filter id="mob" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="50"/></filter>
+        </defs>
+        <ellipse class="art-pulse" cx="260" cy="580" rx="420" ry="300" fill="url(#mo1)" filter="url(#mob)"/>
+        <ellipse cx="1040" cy="120" rx="360" ry="260" fill="url(#mo2)" filter="url(#mob)"/>
+        <g class="art-flow" fill="none" stroke="url(#mof)" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1 9">
+          <path d="M-20 640 C 220 560, 420 700, 640 620 S 1000 520, 1220 600"/>
+          <path d="M-20 662 C 220 585, 420 722, 640 642 S 1000 545, 1220 622"/>
+          <path d="M-20 684 C 220 610, 420 744, 640 664 S 1000 570, 1220 644"/>
+          <path d="M-20 706 C 220 635, 420 766, 640 686 S 1000 595, 1220 666"/>
+          <path d="M-20 728 C 220 660, 420 788, 640 708 S 1000 620, 1220 688"/>
+        </g>
+      </svg>
+    </div>
+    <div class="bg-art art-glow">
+      <svg viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <radialGradient id="glp" cx="50%" cy="85%" r="80%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".35" stop-color="#A9C8FF" stop-opacity=".5"/><stop offset="1" stop-color="#3B5FA8" stop-opacity=".05"/></radialGradient>
+          <radialGradient id="glc"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#CFE0FF" stop-opacity=".8"/><stop offset="1" stop-color="#6E95E6" stop-opacity="0"/></radialGradient>
+          <filter id="glf" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <g id="glflower">
+            <path d="M0 0 C -60 -40, -110 -130, -40 -170 C -10 -120, 0 -60, 0 0Z" fill="url(#glp)"/>
+            <path d="M0 0 C 60 -40, 110 -130, 40 -170 C 10 -120, 0 -60, 0 0Z" fill="url(#glp)"/>
+            <path d="M0 0 C -90 10, -190 -20, -200 -80 C -130 -80, -60 -40, 0 0Z" fill="url(#glp)"/>
+            <path d="M0 0 C 90 10, 190 -20, 200 -80 C 130 -80, 60 -40, 0 0Z" fill="url(#glp)"/>
+            <circle r="34" fill="url(#glc)"/>
+          </g>
+        </defs>
+        <g fill="none" stroke="#7FA4F0" stroke-opacity=".3" stroke-width="1.2">
+          <path d="M1000 300 C 900 400, 760 380, 640 470 S 400 640, 200 620"/>
+          <path d="M1000 300 C 920 450, 800 470, 700 560 S 520 760, 360 790"/>
+        </g>
+        <g filter="url(#glf)" opacity=".85">
+          <g class="art-float"><use href="#glflower" transform="translate(1000 300) rotate(-18) scale(1.15)"/></g>
+          <g class="art-float slow" opacity=".7"><use href="#glflower" transform="translate(140 650) rotate(24) scale(.55)"/></g>
+          <g class="art-float" opacity=".5"><use href="#glflower" transform="translate(560 90) rotate(-40) scale(.4)"/></g>
+        </g>
+      </svg>
+    </div>
   </div>
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -51,6 +116,7 @@
     <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.2A6.5 6.5 0 0 1 21.5 20"/></g></symbol>
     <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 7h13l-3-3M17 17H4l3 3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2 0-.6-.3-1-.6-1.4-.3-.4-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.2-4-7.5-9-7.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7.5" cy="11" r="1.3" fill="currentColor"/><circle cx="10" cy="7" r="1.3" fill="currentColor"/><circle cx="14.5" cy="7" r="1.3" fill="currentColor"/></symbol>
     <symbol id="i-chev-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M4 10v4a1 1 0 0 0 1 1h2l6 4V5L7 9H5a1 1 0 0 0-1 1z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
     <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 2.8 19.5h18.4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M12 9.5v4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1.2" fill="currentColor"/></symbol>
@@ -120,6 +186,13 @@
           <div class="who-panel" id="who-panel" role="menu">
             <div class="who-head" id="who-head"></div>
             <button class="who-item" type="button" role="menuitem" data-go="apps"><svg class="ico"><use href="#i-apps"/></svg>Программы</button>
+            <button class="who-item" id="btn-themes" type="button" role="menuitem" aria-expanded="false" aria-controls="theme-list"><svg class="ico"><use href="#i-palette"/></svg>Темы<svg class="ico theme-chev"><use href="#i-chev-down"/></svg></button>
+            <div class="theme-list" id="theme-list" role="radiogroup" aria-label="Тема оформления" hidden>
+              <button class="theme-opt" type="button" role="radio" data-theme-opt="standard"><span class="theme-sw sw-standard"></span>Стандарт</button>
+              <button class="theme-opt" type="button" role="radio" data-theme-opt="aurora"><span class="theme-sw sw-aurora"></span>Аврора</button>
+              <button class="theme-opt" type="button" role="radio" data-theme-opt="moss"><span class="theme-sw sw-moss"></span>Мох</button>
+              <button class="theme-opt" type="button" role="radio" data-theme-opt="glow"><span class="theme-sw sw-glow"></span>Свечение</button>
+            </div>
             <button class="who-item" type="button" role="menuitem" data-go="owner" id="go-owner" hidden><svg class="ico"><use href="#i-users"/></svg>Сессии</button>
             <div class="who-sep"></div>
             <button class="who-item" id="btn-announce" type="button" role="menuitem" data-admin hidden><svg class="ico"><use href="#i-megaphone"/></svg>Сообщить всем</button>
@@ -610,16 +683,16 @@
 
   <div class="toasts" id="toasts" aria-live="polite"></div>
 
-  <script src="js/config.js?v=35"></script>
-  <script src="js/vocab.js?v=35"></script>
-  <script src="js/words.js?v=35"></script>
-  <script src="js/speller.js?v=35"></script>
-  <script src="js/corrector.js?v=35"></script>
-  <script src="js/tones.js?v=35"></script>
-  <script src="js/fill.js?v=35"></script>
-  <script src="js/api.js?v=35"></script>
-  <script src="js/mock-backend.js?v=35"></script>
-  <script src="js/pets.js?v=35"></script>
-  <script src="js/app.js?v=35"></script>
+  <script src="js/config.js?v=36"></script>
+  <script src="js/vocab.js?v=36"></script>
+  <script src="js/words.js?v=36"></script>
+  <script src="js/speller.js?v=36"></script>
+  <script src="js/corrector.js?v=36"></script>
+  <script src="js/tones.js?v=36"></script>
+  <script src="js/fill.js?v=36"></script>
+  <script src="js/api.js?v=36"></script>
+  <script src="js/mock-backend.js?v=36"></script>
+  <script src="js/pets.js?v=36"></script>
+  <script src="js/app.js?v=36"></script>
 </body>
 </html>
