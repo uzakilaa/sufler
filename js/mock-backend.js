@@ -99,9 +99,10 @@
       }),
       guideGet: (token, slug) => run((db) => {
         auth(db, token, 'admin');
-        if (slug !== 'esim') return null;
+        const titles = { esim: 'Проблемный eSIM', swift: 'Проблемный SWIFT' };
+        if (!titles[slug]) return null;
         return {
-          slug, title: 'Проблемный eSIM',
+          slug, title: titles[slug],
           content: {
             sub: 'Демо: настоящая шпаргалка хранится в базе и видна только админам.',
             sections: [{

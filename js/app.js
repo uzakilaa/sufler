@@ -217,9 +217,9 @@
     $('#dict-guest-note').hidden = isAdmin();
     $('.tab[data-tab="owner"]').hidden = !isOwner();
     $('.tab[data-tab="sugg"]').hidden = !isAdmin();
-    $('.tab[data-tab="esim"]').hidden = !isAdmin();
-    if (!isAdmin()) { state.guide = null; $('#guide-body').innerHTML = ''; }
-    if (!isAdmin() && state.tab === 'esim') switchTab('corrector');
+    GUIDES.forEach((slug) => { $(`.tab[data-tab="${slug}"]`).hidden = !isAdmin(); });
+    if (!isAdmin()) clearGuides();
+    if (!isAdmin() && GUIDES.includes(state.tab)) switchTab('corrector');
     $('#btn-suggest').hidden = isAdmin();
     if (!isOwner() && state.tab === 'owner') switchTab('corrector');
     if (!isAdmin() && state.tab === 'sugg') switchTab('corrector');
@@ -423,7 +423,7 @@
 
   function switchTab(tab) {
     if (tab === 'owner' && !isOwner()) tab = 'corrector';
-    if ((tab === 'sugg' || tab === 'esim') && !isAdmin()) tab = 'corrector';
+    if ((tab === 'sugg' || GUIDES.includes(tab)) && !isAdmin()) tab = 'corrector';
     state.tab = tab;
     store.set('tab', tab);
     $$('.tab').forEach((t) => {
@@ -438,7 +438,7 @@
     if (tab === 'owner') { loadSessions(); loadJournal(); loadOwnerFavs(); }
     if (tab === 'sugg') loadSuggestions();
     if (tab === 'apps') loadLinks();
-    if (tab === 'esim') loadGuide();
+    if (GUIDES.includes(tab)) loadGuide(tab);
   }
 
   /* =====================================================================
@@ -2358,26 +2358,36 @@
     }
   }
 
-  /* ---------- Шпаргалка «Проблемный eSIM»: только админ и владелец, в браузере не сохраняется ---------- */
-  async function loadGuide() {
-    const box = $('#guide-body');
+  /* ---------- Шпаргалки «Проблемный eSIM / SWIFT»: только админ и владелец, в браузере не сохраняются ---------- */
+  const GUIDES = ['esim', 'swift'];
+  const guideView = (slug) => $(`[data-guide="${slug}"]`);
+  state.guides = {};
+
+  function clearGuides() {
+    state.guides = {};
+    GUIDES.forEach((slug) => { guideView(slug).querySelector('.guide-body').innerHTML = ''; });
+  }
+
+  async function loadGuide(slug) {
+    const box = guideView(slug).querySelector('.guide-body');
     if (!isAdmin() || !tok()) return;
-    if (!state.guide) box.innerHTML = '<p class="muted small">Загружаю…</p>';
+    if (!state.guides[slug]) box.innerHTML = '<p class="muted small">Загружаю…</p>';
     try {
-      state.guide = await api.guideGet(tok(), 'esim');
-      renderGuide();
+      state.guides[slug] = await api.guideGet(tok(), slug);
+      renderGuide(slug);
     } catch (e) {
-      if (!handleSessionError(e) && !state.guide) box.innerHTML = '<div class="empty"><b>Шпаргалка не загрузилась</b>Нет связи с базой. Откройте вкладку ещё раз чуть позже.</div>';
+      if (!handleSessionError(e) && !state.guides[slug]) box.innerHTML = '<div class="empty"><b>Шпаргалка не загрузилась</b>Нет связи с базой. Откройте вкладку ещё раз чуть позже.</div>';
     }
   }
 
-  function renderGuide() {
-    const g = state.guide;
-    const box = $('#guide-body');
+  function renderGuide(slug) {
+    const g = state.guides[slug];
+    const view = guideView(slug);
+    const box = view.querySelector('.guide-body');
     if (!g) { box.innerHTML = '<div class="empty"><b>Шпаргалки пока нет</b>Её добавит владелец.</div>'; return; }
-    $('#guide-title').textContent = g.title;
-    $('#guide-sub').textContent = (g.content && g.content.sub) || '';
-    const q = norm($('#guide-find').value.trim());
+    view.querySelector('.guide-title').textContent = g.title;
+    view.querySelector('.guide-sub').textContent = (g.content && g.content.sub) || '';
+    const q = norm(view.querySelector('.guide-find').value.trim());
     const hit = (s) => !q || norm(s).includes(q);
     const chip = (title) => {
       const t = state.templates.find((x) => x.title === title);
@@ -2405,10 +2415,13 @@
   }
 
   function bindGuide() {
-    $('#guide-find').addEventListener('input', () => { if (state.guide) renderGuide(); });
-    $('#guide-body').addEventListener('click', (ev) => {
-      const b = ev.target.closest('[data-tid]');
-      if (b) openDetails(b.dataset.tid);
+    GUIDES.forEach((slug) => {
+      const view = guideView(slug);
+      view.querySelector('.guide-find').addEventListener('input', () => { if (state.guides[slug]) renderGuide(slug); });
+      view.querySelector('.guide-body').addEventListener('click', (ev) => {
+        const b = ev.target.closest('[data-tid]');
+        if (b) openDetails(b.dataset.tid);
+      });
     });
   }
 
