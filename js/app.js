@@ -225,6 +225,7 @@
     $('#btn-suggest').hidden = isAdmin();
     if (!isOwner() && state.tab === 'owner') switchTab('corrector');
     if (!isAdmin() && state.tab === 'sugg') switchTab('corrector');
+    applyTheme(savedTheme(), false);
     renderAnnouncements();
     renderLinks();
     loadFavs();
@@ -2572,19 +2573,46 @@
    * ===================================================================== */
 
   /* ---------- Меню роли в шапке: таблетка → панель ---------- */
-  // Темы оформления: стандарт (без атрибутов) и тёмные Аврора / Мох / Свечение. Выбор хранится в браузере оператора.
-  const THEMES = ['standard', 'aurora', 'moss', 'glow'];
+  // Темы оформления. Стандарт, Тёмный и Светлый — всем; Аврора, Мох, Свечение — только админам и владельцам.
+  // Выбор хранится в браузере оператора; если тема недоступна роли — показываем стандарт, но выбор не стираем.
+  const THEMES = [
+    { id: 'standard', name: 'Стандарт', desc: 'Тёплый светлый, как было' },
+    { id: 'fjord', name: 'Светлый', desc: 'Холодный светлый, тёмная шапка' },
+    { id: 'slate', name: 'Тёмный', desc: 'Сине-серое стекло и снег', dark: true },
+    { id: 'aurora', name: 'Аврора', desc: 'Бирюзовое сияние', dark: true, admin: true },
+    { id: 'moss', name: 'Мох', desc: 'Чёрный с оливковым светом', dark: true, admin: true },
+    { id: 'glow', name: 'Свечение', desc: 'Светящиеся синие цветы', dark: true, admin: true },
+  ];
+  const themeAllowed = (t) => t && (!t.admin || isAdmin());
+  function savedTheme() {
+    try { return localStorage.getItem('sufler.theme') || 'standard'; } catch (e) { return 'standard'; }
+  }
   function applyTheme(name, save) {
-    if (!THEMES.includes(name)) name = 'standard';
+    let t = THEMES.find((x) => x.id === name);
+    if (!themeAllowed(t)) t = THEMES[0];
     const root = document.documentElement;
-    if (name === 'standard') { root.removeAttribute('data-theme'); root.removeAttribute('data-dark'); }
-    else { root.setAttribute('data-theme', name); root.setAttribute('data-dark', ''); }
-    $$('.theme-opt').forEach((b) => b.setAttribute('aria-checked', b.dataset.themeOpt === name ? 'true' : 'false'));
-    if (save) { try { localStorage.setItem('sufler.theme', name); } catch (e) { /* приватный режим — просто не запомним */ } }
+    if (t.id === 'standard') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', t.id);
+    if (t.dark) root.setAttribute('data-dark', ''); else root.removeAttribute('data-dark');
+    if (save) { try { localStorage.setItem('sufler.theme', t.id); } catch (e) { /* приватный режим — просто не запомним */ } }
+    renderThemes();
+  }
+  function renderThemes() {
+    const box = $('#themes-list');
+    if (!box) return;
+    const cur = document.documentElement.getAttribute('data-theme') || 'standard';
+    box.innerHTML = THEMES.filter(themeAllowed).map((t) => `
+      <button class="theme-card${t.id === cur ? ' on' : ''}" type="button" role="radio" aria-checked="${t.id === cur}" data-theme-id="${t.id}">
+        <span class="theme-prev tp-${t.id}" aria-hidden="true"><i></i><b></b><b></b></span>
+        <span class="theme-name">${esc(t.name)}${t.id === cur ? ' <em>выбрана</em>' : ''}</span>
+        <span class="theme-desc">${esc(t.desc)}</span>
+      </button>`).join('');
   }
 
   function bindWhoMenu() {
-    applyTheme(document.documentElement.getAttribute('data-theme') || 'standard', false);
+    $('#themes-list').addEventListener('click', (ev) => {
+      const c = ev.target.closest('.theme-card');
+      if (c) applyTheme(c.dataset.themeId, true);
+    });
     const menu = $('#who-menu');
     const pill = $('#role-pill');
     let openedAt = 0;
@@ -2605,16 +2633,8 @@
       menu.addEventListener('mouseleave', () => { leaveT = setTimeout(() => setOpen(false), 250); });
     }
     $('#who-panel').addEventListener('click', (ev) => {
-      const opt = ev.target.closest('.theme-opt');
-      if (opt) { applyTheme(opt.dataset.themeOpt, true); return; }
       const item = ev.target.closest('.who-item');
       if (!item) return;
-      if (item.id === 'btn-themes') {
-        const list = $('#theme-list');
-        list.hidden = !list.hidden;
-        item.setAttribute('aria-expanded', list.hidden ? 'false' : 'true');
-        return;
-      }
       if (item.dataset.go) switchTab(item.dataset.go);
       setOpen(false);
     });
