@@ -179,7 +179,9 @@
     KB_NEAR.set(ch, near);
   }));
   KB_NEAR.get('е').add('ё'); KB_NEAR.set('ё', new Set(['е']));
-  const subCost = (x, y) => (x === y ? 0 : (KB_NEAR.get(x) && KB_NEAR.get(x).has(y)) ? 0.6 : 1);
+  // безударные гласные (нада→надо, симпотичный→симпатичный, пожелуйста): пишут как слышат — замена дешевле соседней клавиши
+  const SOUND = new Set(['ао', 'оа', 'еи', 'ие']);
+  const subCost = (x, y) => (x === y ? 0 : SOUND.has(x + y) ? 0.5 : (KB_NEAR.get(x) && KB_NEAR.get(x).has(y)) ? 0.6 : 1);
   // вставка/пропуск: ь и ъ, а также задвоенная буква — дешевле
   const gapCost = (s, k) => (s[k] === 'ь' || s[k] === 'ъ' || (k > 0 && s[k] === s[k - 1]) ? 0.6 : 1);
 
