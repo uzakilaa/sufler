@@ -97,6 +97,22 @@
         log(db, actor(s), 'Тема удалена', name);
         return { ok: true };
       }),
+      guideGet: (token, slug) => run((db) => {
+        auth(db, token, 'admin');
+        if (slug !== 'esim') return null;
+        return {
+          slug, title: 'Проблемный eSIM',
+          content: {
+            sub: 'Демо: настоящая шпаргалка хранится в базе и видна только админам.',
+            sections: [{
+              h: 'Пример раздела', intro: 'Здесь будет таблица «что видим → что делать».',
+              cols: ['Что видим', 'Что делать'],
+              rows: [{ c: ['Пример признака', 'Пример действия'] }],
+              steps: ['Первый шаг', 'Второй шаг'], warn: 'Пример важного замечания.',
+            }],
+          },
+        };
+      }),
       listLinks: () => run((db) => clone(db.links.slice().sort((x, y) => x.sort - y.sort || x.id - y.id))),
       linkSave: (token, l) => run((db) => {
         const s = auth(db, token, 'admin');

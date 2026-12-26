@@ -217,6 +217,9 @@
     $('#dict-guest-note').hidden = isAdmin();
     $('.tab[data-tab="owner"]').hidden = !isOwner();
     $('.tab[data-tab="sugg"]').hidden = !isAdmin();
+    $('.tab[data-tab="esim"]').hidden = !isAdmin();
+    if (!isAdmin()) { state.guide = null; $('#guide-body').innerHTML = ''; }
+    if (!isAdmin() && state.tab === 'esim') switchTab('corrector');
     $('#btn-suggest').hidden = isAdmin();
     if (!isOwner() && state.tab === 'owner') switchTab('corrector');
     if (!isAdmin() && state.tab === 'sugg') switchTab('corrector');
@@ -420,7 +423,7 @@
 
   function switchTab(tab) {
     if (tab === 'owner' && !isOwner()) tab = 'corrector';
-    if (tab === 'sugg' && !isAdmin()) tab = 'corrector';
+    if ((tab === 'sugg' || tab === 'esim') && !isAdmin()) tab = 'corrector';
     state.tab = tab;
     store.set('tab', tab);
     $$('.tab').forEach((t) => {
@@ -435,6 +438,7 @@
     if (tab === 'owner') { loadSessions(); loadJournal(); loadOwnerFavs(); }
     if (tab === 'sugg') loadSuggestions();
     if (tab === 'apps') loadLinks();
+    if (tab === 'esim') loadGuide();
   }
 
   /* =====================================================================
@@ -2354,6 +2358,60 @@
     }
   }
 
+  /* ---------- Шпаргалка «Проблемный eSIM»: только админ и владелец, в браузере не сохраняется ---------- */
+  async function loadGuide() {
+    const box = $('#guide-body');
+    if (!isAdmin() || !tok()) return;
+    if (!state.guide) box.innerHTML = '<p class="muted small">Загружаю…</p>';
+    try {
+      state.guide = await api.guideGet(tok(), 'esim');
+      renderGuide();
+    } catch (e) {
+      if (!handleSessionError(e) && !state.guide) box.innerHTML = '<div class="empty"><b>Шпаргалка не загрузилась</b>Нет связи с базой. Откройте вкладку ещё раз чуть позже.</div>';
+    }
+  }
+
+  function renderGuide() {
+    const g = state.guide;
+    const box = $('#guide-body');
+    if (!g) { box.innerHTML = '<div class="empty"><b>Шпаргалки пока нет</b>Её добавит владелец.</div>'; return; }
+    $('#guide-title').textContent = g.title;
+    $('#guide-sub').textContent = (g.content && g.content.sub) || '';
+    const q = norm($('#guide-find').value.trim());
+    const hit = (s) => !q || norm(s).includes(q);
+    const chip = (title) => {
+      const t = state.templates.find((x) => x.title === title);
+      return t ? `<button class="guide-tpl" type="button" data-tid="${esc(t.id)}" title="Открыть шаблон"><svg class="ico"><use href="#i-copy"/></svg>${esc(t.title)}</button>` : '';
+    };
+    const chips = (list) => { const s = (list || []).map(chip).join(''); return s ? `<div class="guide-tpls">${s}</div>` : ''; };
+    const secs = ((g.content && g.content.sections) || []).map((s, i) => {
+      const all = [s.h, s.intro, s.warn, ...(s.steps || []), ...(s.rows || []).flatMap((r) => [...r.c, ...(r.tpl || [])]), ...(s.tplTop || [])].join(' ');
+      if (!hit(all)) return '';
+      const rows = (s.rows || []).filter((r) => hit(s.h + ' ' + r.c.join(' ') + ' ' + (r.tpl || []).join(' ')) || hit(s.h));
+      const table = s.cols && rows.length ? `<div class="guide-table"><table>
+          <thead><tr>${s.cols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead>
+          <tbody>${rows.map((r) => `<tr>${r.c.map((c, j) => `<td data-l="${esc(s.cols[j] || '')}">${esc(c)}${j === r.c.length - 1 ? chips(r.tpl) : ''}</td>`).join('')}</tr>`).join('')}</tbody>
+        </table></div>` : '';
+      return `<section class="guide-sec" style="--i:${i}">
+        <h3>${esc(s.h)}</h3>
+        ${s.intro ? `<p class="guide-intro">${esc(s.intro)}</p>` : ''}
+        ${chips(s.tplTop)}
+        ${table}
+        ${s.steps ? `<ol class="guide-steps">${s.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}
+        ${s.warn ? `<p class="guide-warn">${esc(s.warn)}</p>` : ''}
+      </section>`;
+    }).join('');
+    box.innerHTML = secs || '<div class="empty"><b>Ничего не нашлось</b>Попробуйте другое слово.</div>';
+  }
+
+  function bindGuide() {
+    $('#guide-find').addEventListener('input', () => { if (state.guide) renderGuide(); });
+    $('#guide-body').addEventListener('click', (ev) => {
+      const b = ev.target.closest('[data-tid]');
+      if (b) openDetails(b.dataset.tid);
+    });
+  }
+
   function bindFavs() {
     $('#btn-ofavs-refresh').addEventListener('click', loadOwnerFavs);
     $('#ofavs-list').addEventListener('click', (ev) => {
@@ -2570,6 +2628,7 @@
     bindTeam();
     bindExtra();
     bindFavs();
+    bindGuide();
     bindLayers();
     bindGlobal();
 

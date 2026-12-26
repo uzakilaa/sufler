@@ -1098,3 +1098,27 @@ grant execute on function public.suggestion_create(text, bigint, text, text, tex
 grant execute on function public.suggestions_list(text)                              to anon, authenticated;
 grant execute on function public.suggestion_decide(text, bigint, boolean, text, text, text, text, text, text) to anon, authenticated;
 grant execute on function public.owner_journal(text, int)                            to anon, authenticated;
+-- ---------- Шпаргалки (разделы только для админов и владельца) ----------
+-- Содержимое лежит в базе, а не в репозитории: сайт публичный, а там внутренняя информация из БЗ.
+create table if not exists public.guides (
+  slug        text primary key check (slug ~ '^[a-z0-9-]{1,40}$'),
+  title       text not null check (length(trim(title)) between 1 and 80),
+  content     jsonb not null,
+  updated_at  timestamptz not null default now()
+);
+alter table public.guides enable row level security;
+revoke all on public.guides from anon, authenticated;
+
+create or replace function public.guide_get(p_token text, p_slug text)
+returns json
+language plpgsql security definer
+set search_path = public, extensions
+as $$
+begin
+  perform public._auth(p_token, 'admin');
+  return (select json_build_object('slug', g.slug, 'title', g.title, 'content', g.content, 'updated_at', g.updated_at)
+            from public.guides g where g.slug = p_slug);
+end;
+$$;
+
+grant execute on function public.guide_get(text, text) to anon, authenticated;

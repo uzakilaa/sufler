@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=32">
+  <link rel="stylesheet" href="css/style.css?v=33">
 </head>
 <body>
   <!-- Фон рисуется кодом: пятна плывут, поверх лёгкое зерно -->
@@ -124,6 +124,7 @@
       <button class="tab" role="tab" data-tab="corrector" type="button">Корректор</button>
       <button class="tab" role="tab" data-tab="templates" type="button">Шаблоны <span class="tab-count" id="tab-count"></span></button>
       <button class="tab" role="tab" data-tab="apps" type="button">Программы</button>
+      <button class="tab" role="tab" data-tab="esim" type="button" hidden>Проблемный eSIM</button>
       <button class="tab" role="tab" data-tab="sugg" type="button" hidden>Предложения <span class="tab-count" id="sugg-count"></span></button>
       <button class="tab" role="tab" data-tab="owner" type="button" hidden>Сессии</button>
     </nav>
@@ -251,6 +252,16 @@
         </div>
         <div class="apps-list" id="apps-list"></div>
         <div class="empty" id="apps-empty" hidden></div>
+      </section>
+
+      <!-- ===== Шпаргалка «Проблемный eSIM» (админ и владелец; текст — в базе) ===== -->
+      <section class="view" id="view-esim" data-view="esim" hidden>
+        <div class="apps-bar">
+          <h2 id="guide-title">Проблемный eSIM</h2>
+          <span class="pane-hint" id="guide-sub">что видим → что делать → какой шаблон</span>
+          <input class="guide-find" id="guide-find" type="search" placeholder="Найти: ICCID, PDP, Китай…" autocomplete="off">
+        </div>
+        <div class="guide" id="guide-body"></div>
       </section>
 
       <!-- ===== Предложения операторов (админ и владелец) ===== -->
@@ -574,16 +585,16 @@
 
   <div class="toasts" id="toasts" aria-live="polite"></div>
 
-  <script src="js/config.js?v=32"></script>
-  <script src="js/vocab.js?v=32"></script>
-  <script src="js/words.js?v=32"></script>
-  <script src="js/speller.js?v=32"></script>
-  <script src="js/corrector.js?v=32"></script>
-  <script src="js/tones.js?v=32"></script>
-  <script src="js/fill.js?v=32"></script>
-  <script src="js/api.js?v=32"></script>
-  <script src="js/mock-backend.js?v=32"></script>
-  <script src="js/pets.js?v=32"></script>
-  <script src="js/app.js?v=32"></script>
+  <script src="js/config.js?v=33"></script>
+  <script src="js/vocab.js?v=33"></script>
+  <script src="js/words.js?v=33"></script>
+  <script src="js/speller.js?v=33"></script>
+  <script src="js/corrector.js?v=33"></script>
+  <script src="js/tones.js?v=33"></script>
+  <script src="js/fill.js?v=33"></script>
+  <script src="js/api.js?v=33"></script>
+  <script src="js/mock-backend.js?v=33"></script>
+  <script src="js/pets.js?v=33"></script>
+  <script src="js/app.js?v=33"></script>
 </body>
 </html>
