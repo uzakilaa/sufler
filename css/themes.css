@@ -69,8 +69,9 @@ html[data-dark] .who-sep { background: rgb(var(--text-rgb) / .14); }
 html[data-dark] .btn-copy { background: rgb(var(--text-rgb)); color: rgb(var(--bg-rgb)); box-shadow: 0 8px 24px -10px rgb(var(--acc-rgb) / .7); }
 html[data-dark] .btn-copy:hover { background: var(--accent-hi); }
 html[data-dark] .btn-green { color: rgb(var(--bg-rgb)); }
-html[data-dark] .gate { background: rgb(var(--bg-rgb) / .82); }
-html[data-dark] .gate-card { background: rgb(var(--bg-rgb) / .7); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+html[data-dark] .gate { background: rgb(var(--bg-rgb) / .9); } /* без backdrop-filter: с ним Chromium просвечивает окно насквозь */
+html[data-dark] .gate-card { background: var(--panel); border-color: rgb(var(--text-rgb) / .16); }
+html[data-dark] .choice, html[data-dark] .code-input { background: rgb(var(--text-rgb) / .06); }
 html[data-dark] .modal, html[data-dark] .drawer { color: rgb(var(--text-rgb)); }
 html[data-dark] input::placeholder, html[data-dark] textarea::placeholder { color: rgb(var(--text-rgb) / .4); }
 html[data-dark] mark { background: rgb(var(--acc-rgb) / .35); }

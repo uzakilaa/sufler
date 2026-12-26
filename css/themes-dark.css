@@ -4,6 +4,7 @@ html[data-dark] .danger:hover { color: rgb(var(--text-rgb) / 1); }
 html[data-dark] .gate { background: rgb(var(--text-rgb) / 0.1); }
 html[data-dark] .gate-card { border: 1px solid var(--line); }
 html[data-dark] .code-input:focus { box-shadow: 0 0 0 5px rgb(var(--acc-rgb) / 0.3); }
+html[data-dark] .code-hint { background: rgba(233, 190, 90, 0.16); color: #F0CF8A; }
 html[data-dark] .tabs { border: 1px solid var(--line); }
 html[data-dark] .pane { border: 1px solid var(--line); }
 html[data-dark] .field { background: rgb(var(--text-rgb) / 0.066); }

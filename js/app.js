@@ -370,6 +370,18 @@
       setTimeout(() => $('#code-input').focus(), 30);
     }));
 
+    // Подсказка под полем кода: русская раскладка или Caps Lock — частая причина «неверного кода»
+    const codeHint = (ev) => {
+      const v = $('#code-input').value;
+      const hints = [];
+      if (/[а-яёәіңғүұқөһ]/i.test(v)) hints.push('В коде русские буквы — похоже, включена русская раскладка');
+      if (ev && ev.getModifierState && ev.getModifierState('CapsLock')) hints.push('Включён Caps Lock — регистр букв важен');
+      const el = $('#code-hint');
+      el.textContent = hints.join(' · ');
+      el.hidden = !hints.length;
+    };
+    ['input', 'keyup', 'keydown'].forEach((t) => $('#code-input').addEventListener(t, codeHint));
+
     $('#code-back').addEventListener('click', () => {
       $('#code-form').hidden = true;
       $('#gate-choices').hidden = false;
@@ -395,16 +407,16 @@
           hideGate();
           toast(r.role === 'owner' ? 'С возвращением, владелец. Всё под контролем.' : 'Вы вошли как админ. Шаблоны в вашей власти.', 'ok');
         } else if (r.error === 'busy') {
-          msg.textContent = 'Этот код сейчас используется';
+          msg.textContent = 'По этому коду уже вошли максимум раз. Выйдите на другом устройстве или попросите владельца завершить сессию во вкладке «Сессии».';
           shake(input);
         } else if (r.error === 'blocked') {
           startBlockCountdown(r.retry_in || 60);
           return;
         } else {
           const left = r.attempts_left;
-          msg.textContent = left != null && left <= 2
+          msg.textContent = (left != null && left <= 2
             ? `Неверный код. Осталось попыток: ${left}`
-            : 'Неверный код';
+            : 'Неверный код') + '. Проверьте раскладку и большие/маленькие буквы.';
           shake(input);
           input.select();
         }

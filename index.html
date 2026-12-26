@@ -10,9 +10,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=37">
-  <link rel="stylesheet" href="css/themes-dark.css?v=37">
-  <link rel="stylesheet" href="css/themes.css?v=37">
+  <link rel="stylesheet" href="css/style.css?v=38">
+  <link rel="stylesheet" href="css/themes-dark.css?v=38">
+  <link rel="stylesheet" href="css/themes.css?v=38">
   <script>/* тема до отрисовки, чтобы не мигало; права проверит app.js */try{var t=localStorage.getItem('sufler.theme'),D={slate:1,aurora:1,moss:1,glow:1};if(D[t]||t==='fjord'){document.documentElement.setAttribute('data-theme',t);if(D[t])document.documentElement.setAttribute('data-dark','');}}catch(e){}</script>
 </head>
 <body>
@@ -155,7 +155,8 @@
       <form id="code-form" class="code-form" hidden autocomplete="off">
         <h2 class="gate-q">Введите код</h2>
         <input id="code-input" class="code-input" type="password" inputmode="text" maxlength="64"
-               autocomplete="off" spellcheck="false" aria-label="Код доступа" placeholder="••••">
+               autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Код доступа" placeholder="••••">
+        <p id="code-hint" class="code-hint" aria-live="polite" hidden></p>
         <p id="code-msg" class="code-msg" role="alert"></p>
         <div class="code-actions">
           <button type="button" class="btn ghost" id="code-back">Назад</button>
@@ -688,16 +689,16 @@
 
   <div class="toasts" id="toasts" aria-live="polite"></div>
 
-  <script src="js/config.js?v=37"></script>
-  <script src="js/vocab.js?v=37"></script>
-  <script src="js/words.js?v=37"></script>
-  <script src="js/speller.js?v=37"></script>
-  <script src="js/corrector.js?v=37"></script>
-  <script src="js/tones.js?v=37"></script>
-  <script src="js/fill.js?v=37"></script>
-  <script src="js/api.js?v=37"></script>
-  <script src="js/mock-backend.js?v=37"></script>
-  <script src="js/pets.js?v=37"></script>
-  <script src="js/app.js?v=37"></script>
+  <script src="js/config.js?v=38"></script>
+  <script src="js/vocab.js?v=38"></script>
+  <script src="js/words.js?v=38"></script>
+  <script src="js/speller.js?v=38"></script>
+  <script src="js/corrector.js?v=38"></script>
+  <script src="js/tones.js?v=38"></script>
+  <script src="js/fill.js?v=38"></script>
+  <script src="js/api.js?v=38"></script>
+  <script src="js/mock-backend.js?v=38"></script>
+  <script src="js/pets.js?v=38"></script>
+  <script src="js/app.js?v=38"></script>
 </body>
 </html>
