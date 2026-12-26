@@ -212,6 +212,8 @@
     $('#role-name').textContent = ROLE_NAMES[role];
     $('#role-pill').classList.toggle('admin', role !== 'guest');
     $('#btn-logout').hidden = role === 'guest';
+    $('#who-sep').hidden = role === 'guest';
+    $('#go-owner').hidden = !isOwner();
     $$('[data-admin]').forEach((el) => { el.hidden = !isAdmin(); });
     $('#btn-add-tpl').hidden = !isAdmin();
     $('#dict-guest-note').hidden = isAdmin();
@@ -235,9 +237,12 @@
 
   function updateRoleTime() {
     const el = $('#role-time');
-    if (!state.session) { el.textContent = ''; return; }
-    const left = new Date(state.session.expires_at).getTime() - Date.now();
+    const head = $('#who-head');
+    if (!state.session) { el.textContent = ''; head.textContent = 'Вы вошли как гость'; return; }
+    const end = new Date(state.session.expires_at);
+    const left = end.getTime() - Date.now();
     el.textContent = left > 0 ? '· ещё ' + fmtLeft(left) : '';
+    head.textContent = left > 0 ? 'Сессия закончится в ' + end.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }) : '';
   }
 
   function fmtLeft(ms) {
@@ -416,7 +421,7 @@
   function moveInk() {
     const active = $('.tab.active');
     const ink = $('#tab-ink');
-    if (!active || !active.offsetWidth) return;
+    if (!active || !active.offsetWidth) { ink.style.width = '0px'; return; } // раздел открыт из меню в шапке
     ink.style.left = active.offsetLeft + 'px';
     ink.style.width = active.offsetWidth + 'px';
   }
@@ -432,6 +437,7 @@
       t.setAttribute('aria-selected', on);
     });
     $$('.view').forEach((v) => { v.hidden = v.dataset.view !== tab; });
+    $$('.who-item[data-go]').forEach((b) => b.classList.toggle('active', b.dataset.go === tab));
     moveInk();
     if (tab === 'templates') setTimeout(() => $('#search').focus(), 30);
     if (tab === 'corrector') setTimeout(() => $('#draft').focus(), 30);
@@ -2565,7 +2571,39 @@
    *  Запуск
    * ===================================================================== */
 
+  /* ---------- Меню роли в шапке: таблетка → панель ---------- */
+  function bindWhoMenu() {
+    const menu = $('#who-menu');
+    const pill = $('#role-pill');
+    let openedAt = 0;
+    let leaveT = 0;
+    const isOpen = () => menu.classList.contains('open');
+    const setOpen = (on) => {
+      menu.classList.toggle('open', on);
+      pill.setAttribute('aria-expanded', on ? 'true' : 'false');
+      if (on) { openedAt = Date.now(); updateRoleTime(); }
+    };
+    pill.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      if (isOpen() && Date.now() - openedAt < 400) return; // только что открыли наведением — не закрываем этим же кликом
+      setOpen(!isOpen());
+    });
+    if (window.matchMedia('(hover: hover)').matches) {
+      menu.addEventListener('mouseenter', () => { clearTimeout(leaveT); if (!isOpen()) setOpen(true); });
+      menu.addEventListener('mouseleave', () => { leaveT = setTimeout(() => setOpen(false), 250); });
+    }
+    $('#who-panel').addEventListener('click', (ev) => {
+      const item = ev.target.closest('.who-item');
+      if (!item) return;
+      if (item.dataset.go) switchTab(item.dataset.go);
+      setOpen(false);
+    });
+    document.addEventListener('click', (ev) => { if (isOpen() && !menu.contains(ev.target)) setOpen(false); });
+    document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && isOpen()) { setOpen(false); pill.focus(); } });
+  }
+
   function bindGlobal() {
+    bindWhoMenu();
     $$('.tab').forEach((t) => t.addEventListener('click', () => switchTab(t.dataset.tab)));
     $('#btn-switch').addEventListener('click', async () => {
       await endSession();

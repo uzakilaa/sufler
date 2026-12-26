@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=34">
+  <link rel="stylesheet" href="css/style.css?v=35">
 </head>
 <body>
   <!-- Фон рисуется кодом: пятна плывут, поверх лёгкое зерно -->
@@ -47,6 +47,11 @@
     <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 12h5M10 15.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
     <symbol id="i-loop" viewBox="0 0 24 24"><path d="M19 8a7.5 7.5 0 0 0-13.5 1M5 16a7.5 7.5 0 0 0 13.5-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M19 3.5V8h-4.5M5 20.5V16h4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.5 3 8 7 9.5 4-1.5 7-5 7-9.5V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-apps" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></g></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.2A6.5 6.5 0 0 1 21.5 20"/></g></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 7h13l-3-3M17 17H4l3 3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chev-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M4 10v4a1 1 0 0 0 1 1h2l6 4V5L7 9H5a1 1 0 0 0-1 1z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
     <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 2.8 19.5h18.4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M12 9.5v4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1.2" fill="currentColor"/></symbol>
     <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="9" cy="10" r="1.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m5 18 5-5 3.5 3.5L16 14l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
@@ -105,14 +110,24 @@
       </div>
       <div class="who">
         <button class="btn top-btn ann-pill" id="ann-pill" type="button" hidden title="Показать скрытые объявления"><svg class="ico"><use href="#i-megaphone"/></svg>Объявление<span class="ann-pill-n" id="ann-pill-n"></span></button>
-        <button class="btn top-btn" id="btn-announce" type="button" data-admin hidden><svg class="ico"><use href="#i-megaphone"/></svg>Сообщить всем</button>
-        <div class="role-pill" id="role-pill">
-          <span class="role-dot"></span>
-          <span id="role-name">Гость</span>
-          <span class="role-time" id="role-time"></span>
+        <div class="who-menu" id="who-menu">
+          <button class="role-pill" id="role-pill" type="button" aria-haspopup="true" aria-expanded="false" title="Меню">
+            <span class="role-dot"></span>
+            <span id="role-name">Гость</span>
+            <span class="role-time" id="role-time"></span>
+            <svg class="ico role-chev"><use href="#i-chev-down"/></svg>
+          </button>
+          <div class="who-panel" id="who-panel" role="menu">
+            <div class="who-head" id="who-head"></div>
+            <button class="who-item" type="button" role="menuitem" data-go="apps"><svg class="ico"><use href="#i-apps"/></svg>Программы</button>
+            <button class="who-item" type="button" role="menuitem" data-go="owner" id="go-owner" hidden><svg class="ico"><use href="#i-users"/></svg>Сессии</button>
+            <div class="who-sep"></div>
+            <button class="who-item" id="btn-announce" type="button" role="menuitem" data-admin hidden><svg class="ico"><use href="#i-megaphone"/></svg>Сообщить всем</button>
+            <button class="who-item" id="btn-switch" type="button" role="menuitem"><svg class="ico"><use href="#i-swap"/></svg>Сменить роль</button>
+            <div class="who-sep" id="who-sep" hidden></div>
+            <button class="who-item out" id="btn-logout" type="button" role="menuitem" hidden><svg class="ico"><use href="#i-logout"/></svg>Выйти</button>
+          </div>
         </div>
-        <button class="btn top-btn" id="btn-logout" type="button" hidden>Выйти</button>
-        <button class="btn top-btn" id="btn-switch" type="button">Сменить роль</button>
       </div>
     </header>
 
@@ -123,11 +138,11 @@
       <span class="tab-ink" id="tab-ink"></span>
       <button class="tab" role="tab" data-tab="corrector" type="button">Корректор</button>
       <button class="tab" role="tab" data-tab="templates" type="button">Шаблоны <span class="tab-count" id="tab-count"></span></button>
-      <button class="tab" role="tab" data-tab="apps" type="button">Программы</button>
+      <button class="tab tab-moved" role="tab" data-tab="apps" type="button">Программы</button>
       <button class="tab" role="tab" data-tab="esim" type="button" hidden>Проблемный eSIM</button>
       <button class="tab" role="tab" data-tab="swift" type="button" hidden>Проблемный SWIFT</button>
       <button class="tab" role="tab" data-tab="sugg" type="button" hidden>Предложения <span class="tab-count" id="sugg-count"></span></button>
-      <button class="tab" role="tab" data-tab="owner" type="button" hidden>Сессии</button>
+      <button class="tab tab-moved" role="tab" data-tab="owner" type="button" hidden>Сессии</button>
     </nav>
 
     <main>
@@ -595,16 +610,16 @@
 
   <div class="toasts" id="toasts" aria-live="polite"></div>
 
-  <script src="js/config.js?v=34"></script>
-  <script src="js/vocab.js?v=34"></script>
-  <script src="js/words.js?v=34"></script>
-  <script src="js/speller.js?v=34"></script>
-  <script src="js/corrector.js?v=34"></script>
-  <script src="js/tones.js?v=34"></script>
-  <script src="js/fill.js?v=34"></script>
-  <script src="js/api.js?v=34"></script>
-  <script src="js/mock-backend.js?v=34"></script>
-  <script src="js/pets.js?v=34"></script>
-  <script src="js/app.js?v=34"></script>
+  <script src="js/config.js?v=35"></script>
+  <script src="js/vocab.js?v=35"></script>
+  <script src="js/words.js?v=35"></script>
+  <script src="js/speller.js?v=35"></script>
+  <script src="js/corrector.js?v=35"></script>
+  <script src="js/tones.js?v=35"></script>
+  <script src="js/fill.js?v=35"></script>
+  <script src="js/api.js?v=35"></script>
+  <script src="js/mock-backend.js?v=35"></script>
+  <script src="js/pets.js?v=35"></script>
+  <script src="js/app.js?v=35"></script>
 </body>
 </html>
