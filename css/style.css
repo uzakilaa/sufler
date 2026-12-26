@@ -168,7 +168,6 @@ kbd {
   transition: border-color .2s, box-shadow .2s;
 }
 .code-input:focus { border-color: var(--sage); box-shadow: 0 0 0 5px rgba(173, 188, 159, .3); }
-.code-hint { margin: 10px auto 0; max-width: 360px; padding: 6px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; background: #fff4dc; color: #8a5a06; }
 .code-msg { min-height: 22px; margin: 10px 0 4px; color: var(--danger); font-weight: 600; font-size: 14px; }
 .code-actions { display: flex; gap: 10px; justify-content: center; }
 .gate-foot { margin: 26px 0 0; font-size: 12.5px; color: var(--muted); }

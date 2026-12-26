@@ -370,18 +370,6 @@
       setTimeout(() => $('#code-input').focus(), 30);
     }));
 
-    // Подсказка под полем кода: русская раскладка или Caps Lock — частая причина «неверного кода»
-    const codeHint = (ev) => {
-      const v = $('#code-input').value;
-      const hints = [];
-      if (/[а-яёәіңғүұқөһ]/i.test(v)) hints.push('В коде русские буквы — похоже, включена русская раскладка');
-      if (ev && ev.getModifierState && ev.getModifierState('CapsLock')) hints.push('Включён Caps Lock — регистр букв важен');
-      const el = $('#code-hint');
-      el.textContent = hints.join(' · ');
-      el.hidden = !hints.length;
-    };
-    ['input', 'keyup', 'keydown'].forEach((t) => $('#code-input').addEventListener(t, codeHint));
-
     $('#code-back').addEventListener('click', () => {
       $('#code-form').hidden = true;
       $('#gate-choices').hidden = false;
@@ -416,7 +404,7 @@
           const left = r.attempts_left;
           msg.textContent = (left != null && left <= 2
             ? `Неверный код. Осталось попыток: ${left}`
-            : 'Неверный код') + '. Проверьте раскладку и большие/маленькие буквы.';
+            : 'Неверный код');
           shake(input);
           input.select();
         }
