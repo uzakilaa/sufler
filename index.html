@@ -10,9 +10,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=42">
-  <link rel="stylesheet" href="css/themes-dark.css?v=42">
-  <link rel="stylesheet" href="css/themes.css?v=42">
+  <link rel="stylesheet" href="css/style.css?v=43">
+  <link rel="stylesheet" href="css/themes-dark.css?v=43">
+  <link rel="stylesheet" href="css/themes.css?v=43">
   <script>/* тема до отрисовки, чтобы не мигало; права проверит app.js */try{var t=localStorage.getItem('sufler.theme'),D={slate:1,aurora:1,moss:1,glow:1};if(D[t]||t==='fjord'){document.documentElement.setAttribute('data-theme',t);if(D[t])document.documentElement.setAttribute('data-dark','');}}catch(e){}</script>
 </head>
 <body>
@@ -333,7 +333,7 @@
       <section class="view" id="view-apps" data-view="apps" hidden>
         <div class="apps-bar">
           <h2>Программы</h2>
-          <span class="pane-hint">с чем работаем · клик — открыть в новой вкладке</span>
+          <span class="pane-hint">с чем работаем · клик — карточка с заметками</span>
           <button class="btn btn-green" id="btn-add-app" type="button" data-admin hidden>+ Добавить программу</button>
         </div>
         <div class="apps-list" id="apps-list"></div>
@@ -619,7 +619,7 @@
       <h2 id="app-form-title">Новая программа</h2>
       <label>Название <b>*</b><input name="title" maxlength="80" required placeholder="Ч2Д (Chat2Desk)"></label>
       <label>Ссылка <b>*</b><input name="url" maxlength="1000" required placeholder="https://…"></label>
-      <label>Подсказка<input name="note" maxlength="300" placeholder="Необязательно: для чего эта программа"></label>
+      <label>Подсказка<textarea name="note" rows="3" maxlength="300" placeholder="Необязательно: для чего эта программа"></textarea></label>
       <label>Порядок в списке<input name="sort" type="number" min="0" max="999" step="1" value="100"></label>
       <p class="form-msg" id="app-form-msg" role="alert"></p>
       <div class="modal-actions">
@@ -723,16 +723,16 @@
 
   <div class="toasts" id="toasts" aria-live="polite"></div>
 
-  <script src="js/config.js?v=42"></script>
-  <script src="js/vocab.js?v=42"></script>
-  <script src="js/words.js?v=42"></script>
-  <script src="js/speller.js?v=42"></script>
-  <script src="js/corrector.js?v=42"></script>
-  <script src="js/tones.js?v=42"></script>
-  <script src="js/fill.js?v=42"></script>
-  <script src="js/api.js?v=42"></script>
-  <script src="js/mock-backend.js?v=42"></script>
-  <script src="js/pets.js?v=42"></script>
-  <script src="js/app.js?v=42"></script>
+  <script src="js/config.js?v=43"></script>
+  <script src="js/vocab.js?v=43"></script>
+  <script src="js/words.js?v=43"></script>
+  <script src="js/speller.js?v=43"></script>
+  <script src="js/corrector.js?v=43"></script>
+  <script src="js/tones.js?v=43"></script>
+  <script src="js/fill.js?v=43"></script>
+  <script src="js/api.js?v=43"></script>
+  <script src="js/mock-backend.js?v=43"></script>
+  <script src="js/pets.js?v=43"></script>
+  <script src="js/app.js?v=43"></script>
 </body>
 </html>

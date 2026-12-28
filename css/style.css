@@ -1137,3 +1137,5 @@ button.app-open { border: 0; background: transparent; width: 100%; text-align: l
 .av-notes-text.empty { color: var(--muted); }
 #av-notes-input { min-height: 160px; }
 .app-actions a.btn { text-decoration: none; }
+.app-note, .av-note { white-space: pre-line; }
+.app-actions { flex-wrap: wrap; }
