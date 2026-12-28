@@ -10,9 +10,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=41">
-  <link rel="stylesheet" href="css/themes-dark.css?v=41">
-  <link rel="stylesheet" href="css/themes.css?v=41">
+  <link rel="stylesheet" href="css/style.css?v=42">
+  <link rel="stylesheet" href="css/themes-dark.css?v=42">
+  <link rel="stylesheet" href="css/themes.css?v=42">
   <script>/* тема до отрисовки, чтобы не мигало; права проверит app.js */try{var t=localStorage.getItem('sufler.theme'),D={slate:1,aurora:1,moss:1,glow:1};if(D[t]||t==='fjord'){document.documentElement.setAttribute('data-theme',t);if(D[t])document.documentElement.setAttribute('data-dark','');}}catch(e){}</script>
 </head>
 <body>
@@ -631,6 +631,41 @@
     </form>
   </div>
 
+  <!-- Окно программы: ссылка и общая заметка (пишут админы) -->
+  <div class="modal-wrap" id="app-view" hidden>
+    <div class="scrim" data-close></div>
+    <div class="modal app-view" role="dialog" aria-modal="true" aria-labelledby="av-title">
+      <button class="icon-btn modal-close" data-close type="button" aria-label="Закрыть"><svg><use href="#i-close"/></svg></button>
+      <div class="av-head">
+        <span class="app-mark" id="av-mark" aria-hidden="true"></span>
+        <div class="av-head-text">
+          <h2 id="av-title"></h2>
+          <span class="app-host" id="av-host"></span>
+        </div>
+      </div>
+      <p class="av-note" id="av-note" hidden></p>
+      <div class="av-actions">
+        <a class="btn btn-green" id="av-open" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#i-external"/></svg>Открыть</a>
+        <button class="btn ghost" id="av-copy" type="button"><svg class="ico"><use href="#i-copy"/></svg>Ссылка</button>
+        <button class="btn ghost" id="av-edit" type="button" data-admin hidden><svg class="ico"><use href="#i-pencil"/></svg>Изменить</button>
+      </div>
+      <div class="av-notes">
+        <div class="av-notes-head">
+          <h3>Заметки</h3>
+          <span class="pane-hint" id="av-notes-hint"></span>
+        </div>
+        <div class="av-notes-text" id="av-notes-text"></div>
+        <textarea id="av-notes-input" rows="7" maxlength="5000" placeholder="Например: как войти, куда нажимать, на что обратить внимание" hidden></textarea>
+        <p class="form-msg" id="av-msg" role="alert"></p>
+        <div class="modal-actions" id="av-notes-actions" hidden>
+          <span class="pane-hint" id="av-count"></span>
+          <span class="spacer"></span>
+          <button class="btn btn-green" id="av-save" type="button">Сохранить заметку</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-wrap" id="topic-modal" hidden>
     <div class="scrim" data-close></div>
     <form class="modal modal-small" id="topic-form" autocomplete="off">
@@ -688,16 +723,16 @@
 
   <div class="toasts" id="toasts" aria-live="polite"></div>
 
-  <script src="js/config.js?v=41"></script>
-  <script src="js/vocab.js?v=41"></script>
-  <script src="js/words.js?v=41"></script>
-  <script src="js/speller.js?v=41"></script>
-  <script src="js/corrector.js?v=41"></script>
-  <script src="js/tones.js?v=41"></script>
-  <script src="js/fill.js?v=41"></script>
-  <script src="js/api.js?v=41"></script>
-  <script src="js/mock-backend.js?v=41"></script>
-  <script src="js/pets.js?v=41"></script>
-  <script src="js/app.js?v=41"></script>
+  <script src="js/config.js?v=42"></script>
+  <script src="js/vocab.js?v=42"></script>
+  <script src="js/words.js?v=42"></script>
+  <script src="js/speller.js?v=42"></script>
+  <script src="js/corrector.js?v=42"></script>
+  <script src="js/tones.js?v=42"></script>
+  <script src="js/fill.js?v=42"></script>
+  <script src="js/api.js?v=42"></script>
+  <script src="js/mock-backend.js?v=42"></script>
+  <script src="js/pets.js?v=42"></script>
+  <script src="js/app.js?v=42"></script>
 </body>
 </html>

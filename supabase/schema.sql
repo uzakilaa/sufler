@@ -1122,3 +1122,26 @@ end;
 $$;
 
 grant execute on function public.guide_get(text, text) to anon, authenticated;
+-- Общая заметка к программе: видят все, пишут админы и владелец.
+alter table public.links add column if not exists details text check (details is null or length(details) <= 5000);
+
+create or replace function public.link_details_save(p_token text, p_id bigint, p_details text)
+returns json
+language plpgsql security definer
+set search_path = public, extensions
+as $$
+declare
+  l public.links;
+begin
+  perform public._auth(p_token, 'admin');
+  if length(coalesce(p_details, '')) > 5000 then raise exception 'VALIDATION'; end if;
+  update public.links set details = nullif(trim(coalesce(p_details, '')), '')
+   where id = p_id
+  returning * into l;
+  if not found then raise exception 'NOT_FOUND'; end if;
+  perform public._log('Заметка к программе изменена', l.title);
+  return row_to_json(l);
+end;
+$$;
+
+grant execute on function public.link_details_save(text, bigint, text) to anon, authenticated;

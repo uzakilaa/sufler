@@ -64,7 +64,8 @@
       listTopics: async () => (await listAll('topics', 'name', 'name.asc')).map((r) => r.name),
       topicAdd: (token, name) => rpc('topic_add', { p_token: token, p_name: name }),
       topicDelete: (token, name) => rpc('topic_delete', { p_token: token, p_name: name }),
-      listLinks: () => listAll('links', 'id,title,url,note,sort', 'sort.asc,id.asc'),
+      listLinks: () => listAll('links', 'id,title,url,note,sort,details', 'sort.asc,id.asc'),
+      linkDetailsSave: (token, id, details) => rpc('link_details_save', { p_token: token, p_id: id, p_details: details }),
       linkSave: (token, l) => rpc('link_save', { p_token: token, p_id: l.id || null, p_title: l.title, p_url: l.url, p_note: l.note || null, p_sort: l.sort == null ? 100 : l.sort }),
       linkDelete: (token, id) => rpc('link_delete', { p_token: token, p_id: id }),
       listShortcuts: async () => (await listAll('shortcuts', 'id,kind,short,full_text', 'id.asc'))

@@ -124,6 +124,14 @@
         else { row = { id: ++db.seq, ...f }; db.links.push(row); log(db, actor(s), 'Программа добавлена', row.title); }
         return clone(row);
       }),
+      linkDetailsSave: (token, id, details) => run((db) => {
+        const s = auth(db, token, 'admin');
+        const row = db.links.find((x) => x.id === id);
+        if (!row) throw err('NOT_FOUND');
+        row.details = String(details || '').trim().slice(0, 5000) || null;
+        log(db, actor(s), 'Заметка к программе изменена', row.title);
+        return clone(row);
+      }),
       linkDelete: (token, id) => run((db) => {
         const s = auth(db, token, 'admin');
         const l = db.links.find((x) => x.id === id);

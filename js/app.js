@@ -2027,16 +2027,18 @@
       const url = safeUrl(l.url);
       return `
       <article class="app-card" style="--i:${i}" data-id="${esc(l.id)}">
-        <a class="app-open" ${url ? `href="${esc(url)}"` : ''} target="_blank" rel="noopener noreferrer">
+        <button class="app-open" type="button" title="Открыть карточку программы">
           <span class="app-mark" aria-hidden="true">${esc(appMark(l.title))}</span>
           <span class="app-main">
             <b>${esc(l.title)}</b>
             <span class="app-host">${esc(urlHost(l.url))}</span>
             ${l.note ? `<span class="app-note">${esc(l.note)}</span>` : ''}
           </span>
-          <svg class="app-ext" aria-hidden="true"><use href="#i-external"/></svg>
-        </a>
+          ${l.details ? '<span class="app-has-notes" title="Есть заметки"><svg class="ico"><use href="#i-pencil"/></svg></span>' : ''}
+          <svg class="app-ext" aria-hidden="true"><use href="#i-chev-down"/></svg>
+        </button>
         <div class="app-actions">
+          ${url ? `<a class="btn ghost app-go" href="${esc(url)}" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#i-external"/></svg>Открыть</a>` : ''}
           <button class="btn ghost app-copy" type="button"><svg class="ico"><use href="#i-copy"/></svg>Ссылка</button>
           ${isAdmin() ? '<button class="btn ghost app-edit" type="button">Изменить</button>' : ''}
         </div>
@@ -2045,6 +2047,38 @@
     const empty = $('#apps-empty');
     empty.hidden = !!list.length;
     if (!list.length) empty.innerHTML = `<b>Программ пока нет</b>${isAdmin() ? 'Добавьте первую кнопкой «+ Добавить программу».' : 'Скоро админ их добавит.'}`;
+  }
+
+  // Окно программы: открыть ссылку, скопировать, общая заметка (пишут админы и владелец)
+  let appViewId = null;
+  function openAppView(l) {
+    appViewId = l.id;
+    const url = safeUrl(l.url);
+    $('#av-mark').textContent = appMark(l.title);
+    $('#av-title').textContent = l.title;
+    $('#av-host').textContent = urlHost(l.url);
+    $('#av-note').textContent = l.note || '';
+    $('#av-note').hidden = !l.note;
+    const open = $('#av-open');
+    if (url) open.setAttribute('href', url); else open.removeAttribute('href');
+    $('#av-edit').hidden = !isAdmin();
+    const admin = isAdmin();
+    const text = $('#av-notes-text');
+    const input = $('#av-notes-input');
+    text.textContent = l.details || (admin ? '' : 'Заметок пока нет.');
+    text.classList.toggle('empty', !l.details);
+    text.hidden = admin;
+    input.hidden = !admin;
+    input.value = l.details || '';
+    $('#av-notes-actions').hidden = !admin;
+    $('#av-notes-hint').textContent = admin ? 'видят все, править могут админы' : '';
+    $('#av-msg').textContent = '';
+    updateAvCount();
+    openLayer($('#app-view'));
+  }
+  function updateAvCount() {
+    const n = $('#av-notes-input').value.length;
+    $('#av-count').textContent = n > 4000 ? `${n} / 5000` : '';
   }
 
   function openAppForm(l) {
@@ -2179,8 +2213,41 @@
         if (await copyText(l.url)) { pulse(b); bubbleOver(b); }
       } else if (ev.target.closest('.app-edit')) {
         openAppForm(l);
+      } else if (ev.target.closest('.app-open')) {
+        openAppView(l);
       }
     });
+    $('#av-copy').addEventListener('click', async (ev) => {
+      const l = state.links.find((x) => x.id === appViewId);
+      const b = ev.currentTarget;
+      if (l && await copyText(l.url)) { pulse(b); bubbleOver(b); }
+    });
+    $('#av-edit').addEventListener('click', () => {
+      const l = state.links.find((x) => x.id === appViewId);
+      if (!l) return;
+      closeLayer($('#app-view'));
+      openAppForm(l);
+    });
+    $('#av-notes-input').addEventListener('input', updateAvCount);
+    $('#av-save').addEventListener('click', async () => {
+      const l = state.links.find((x) => x.id === appViewId);
+      if (!l || !isAdmin()) return;
+      const btn = $('#av-save');
+      const msg = $('#av-msg');
+      msg.textContent = '';
+      btn.disabled = true;
+      try {
+        const row = await api.linkDetailsSave(state.session && state.session.token, l.id, $('#av-notes-input').value);
+        state.links = state.links.map((x) => (x.id === row.id ? { ...x, ...row } : x));
+        store.set('links', state.links);
+        renderLinks();
+        toast('Заметка сохранена', 'ok');
+      } catch (e) {
+        if (!handleSessionError(e)) msg.textContent = e.code === 'NETWORK' ? 'Нет связи с базой.' : 'Не получилось сохранить заметку.';
+      }
+      btn.disabled = false;
+    });
+
     $('#app-form').addEventListener('submit', async (ev) => {
       ev.preventDefault();
       const f = ev.target;
@@ -2562,7 +2629,7 @@
     });
     document.addEventListener('keydown', (ev) => {
       if (ev.key === 'Escape') {
-        const open = ['#confirm-modal', '#fav-modal', '#shot-view', '#notice-modal', '#app-modal', '#topic-modal', '#tpl-modal', '#dict-modal', '#drawer'].map((s) => $(s)).find((el) => !el.hidden);
+        const open = ['#confirm-modal', '#fav-modal', '#shot-view', '#notice-modal', '#app-view', '#app-modal', '#topic-modal', '#tpl-modal', '#dict-modal', '#drawer'].map((s) => $(s)).find((el) => !el.hidden);
         if (open) { ev.preventDefault(); closeLayer(open); }
       }
     });
@@ -2657,7 +2724,7 @@
     });
 
     document.addEventListener('keydown', (ev) => {
-      const layerOpen = ['#confirm-modal', '#tpl-modal', '#dict-modal', '#drawer', '#gate', '#notice-modal', '#shot-view', '#app-modal', '#topic-modal', '#fav-modal'].some((s) => !$(s).hidden);
+      const layerOpen = ['#confirm-modal', '#tpl-modal', '#dict-modal', '#drawer', '#gate', '#notice-modal', '#shot-view', '#app-view', '#app-modal', '#topic-modal', '#fav-modal'].some((s) => !$(s).hidden);
       if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey) && state.tab === 'corrector' && !layerOpen) {
         ev.preventDefault();
         copyResult(true);

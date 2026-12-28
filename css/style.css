@@ -1115,3 +1115,25 @@ html { scrollbar-gutter: stable; scrollbar-width: thin; scrollbar-color: rgba(67
   .guide-table td:first-child { width: auto; }
   .guide-table td:not(:first-child)::before { content: attr(data-l) ': '; color: var(--muted); font-size: 12px; font-weight: 700; }
 }
+
+/* Окно программы */
+button.app-open { border: 0; background: transparent; width: 100%; text-align: left; font: inherit; cursor: pointer; }
+.app-has-notes { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: var(--green-soft); color: var(--green); flex: none; }
+.app-has-notes .ico { width: 14px; height: 14px; }
+.app-card .app-ext { transform: rotate(-90deg); }
+.app-open:hover .app-ext { transform: rotate(-90deg) translateY(2px); }
+.app-view { width: min(560px, 100%); }
+.av-head { display: flex; align-items: center; gap: 14px; padding-right: 40px; }
+.av-head .app-mark { flex: none; }
+.av-head-text { min-width: 0; display: flex; flex-direction: column; }
+.av-head h2 { padding-right: 0; }
+.av-note { margin: 0; color: var(--muted); font-size: 14px; }
+.av-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.av-actions a.btn { text-decoration: none; }
+.av-notes { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--line); padding-top: 14px; }
+.av-notes-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.av-notes-head h3 { margin: 0; font-size: 15px; font-weight: 800; }
+.av-notes-text { white-space: pre-wrap; word-wrap: break-word; font-size: 14.5px; line-height: 1.6; max-height: 50vh; overflow: auto; }
+.av-notes-text.empty { color: var(--muted); }
+#av-notes-input { min-height: 160px; }
+.app-actions a.btn { text-decoration: none; }
